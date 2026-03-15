@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Gerador de Dados Pessoais</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+background:#f4f4f4;
+text-align:center;
+padding:40px;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+max-width:400px;
+margin:auto;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+button{
+padding:10px 20px;
+font-size:16px;
+border:none;
+border-radius:5px;
+background:#007BFF;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+.dados{
+margin-top:20px;
+text-align:left;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Gerador de Dados Pessoais</h2>
+
+<button onclick="gerarDados()">Gerar Dados</button>
+
+<div class="dados">
+<p><b>Nome:</b> <span id="nome"></span></p>
+<p><b>Email:</b> <span id="email"></span></p>
+<p><b>Telefone:</b> <span id="telefone"></span></p>
+<p><b>Endereço:</b> <span id="endereco"></span></p>
+</div>
+
+</div>
+
+<script>
+
+function gerarDados(){
+
+let nomes = ["Carlos Silva","Ana Souza","Pedro Santos","Mariana Lima","Lucas Oliveira","Fernanda Costa"];
+let ruas = ["Rua das Flores","Av. Brasil","Rua São João","Rua da Paz","Av. Central","Rua Primavera"];
+
+let nome = nomes[Math.floor(Math.random()*nomes.length)];
+let email = nome.toLowerCase().replace(" ",".") + "@email.com";
+
+let telefone = "(11) 9" + Math.floor(10000000 + Math.random()*90000000);
+
+let endereco = ruas[Math.floor(Math.random()*ruas.length)] + ", " + Math.floor(Math.random()*900);
+
+document.getElementById("nome").innerText = nome;
+document.getElementById("email").innerText = email;
+document.getElementById("telefone").innerText = telefone;
+document.getElementById("endereco").innerText = endereco;
+
+}
+
+</script>
+
+</body>
+</html>
